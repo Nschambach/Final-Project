@@ -1,15 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>The Rise of Tommy John</title>
+  <title>The Rising Cost of the Fastball</title>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Georgia, serif;
       background-color: #FFFFFF;
@@ -22,12 +29,36 @@
       background-color: #0E3386;
       color: white;
       text-align: center;
-      padding: 60px 20px;
+      padding: 70px 20px;
+      border-bottom: 6px solid #CC3433;
     }
 
     header h1 {
-      font-size: 42px;
+      font-size: 46px;
       margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 21px;
+      margin: 0;
+    }
+
+    nav {
+      background-color: #09245e;
+      text-align: center;
+      padding: 15px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px 12px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #ffb5b5;
     }
 
     main {
@@ -39,20 +70,45 @@
     section {
       background: white;
       padding: 30px;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
       border-radius: 10px;
     }
 
     h2 {
       color: #0E3386;
+      font-size: 29px;
+      border-bottom: 2px solid #CC3433;
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      color: #0E3386;
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 17px;
+    }
+
+    a {
+      color: #0E3386;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #CC3433;
     }
 
     .chart-box {
-      max-width: 750px;
+      position: relative;
+      max-width: 650px;
+      height: 240px;
       margin: 25px auto;
       padding: 15px;
       border: 1px solid #ddd;
       border-radius: 8px;
+      background-color: white;
     }
 
     .caption {
@@ -60,50 +116,271 @@
       color: #666;
       font-style: italic;
       text-align: center;
+      max-width: 650px;
+      margin: 10px auto 25px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .stat-card {
+      background-color: #f1f4fa;
+      border-top: 4px solid #CC3433;
+      border-radius: 8px;
+      padding: 20px 10px;
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 38px;
+      font-weight: bold;
+      color: #0E3386;
+    }
+
+    .stat-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 5px 0;
+    }
+
+    .highlight {
+      background-color: #f1f4fa;
+      border-left: 5px solid #CC3433;
+      padding: 20px 25px;
+      margin: 30px 0;
+      font-size: 20px;
+      color: #0E3386;
+    }
+
+    .player-example {
+      background-color: #f7f7f7;
+      border-left: 4px solid #0E3386;
+      padding: 15px 25px;
+      margin: 25px 0;
+      border-radius: 5px;
+    }
+
+    .player-example h3 {
+      margin-top: 5px;
     }
 
     footer {
       background-color: #0E3386;
       color: white;
       text-align: center;
-      padding: 20px;
+      padding: 25px;
+      border-top: 5px solid #CC3433;
     }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 10px;
+      }
+
+      section {
+        padding: 15px;
+      }
+
+      header h1 {
+        font-size: 32px;
+      }
+
+      h2 {
+        font-size: 25px;
+      }
+
+      nav a {
+        font-size: 13px;
+        margin: 5px 8px;
+      }
+
+    }
+
+    @media print {
+
+      nav {
+        display: none;
+      }
+
+      header {
+        padding: 20px;
+      }
+
+      .chart-box {
+        height: 1.7in;
+        max-width: 5.5in;
+        break-inside: avoid;
+      }
+
+      .caption {
+        break-before: avoid;
+      }
+
+      .stat-grid {
+        break-inside: avoid;
+      }
+
+      .player-example {
+        break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+
+      body {
+        font-size: 12pt;
+      }
+
+    }
+
   </style>
+
 </head>
 
 <body>
 
 <header>
+
   <h1>The Rising Cost of the Fastball</h1>
-  <p>How Tommy John Has Changed Baseball </p>
+
+  <p>How Tommy John Surgery Has Changed Baseball</p>
+
 </header>
+
+<nav>
+
+  <a href="#intro">Introduction</a>
+  <a href="#rise">The Rise</a>
+  <a href="#velocity">Velocity</a>
+  <a href="#youth">Youth Baseball</a>
+  <a href="#recovery">Recovery</a>
+  <a href="#prevention">Prevention</a>
+  <a href="#future">The Future</a>
+
+</nav>
 
 <main>
 
+
+<!-- INTRODUCTION -->
+
 <section id="intro">
+
   <h2>How Chasing Velocity Changed Baseball</h2>
 
   <p>
-    Tommy John surgery has become very common amongst 
-    pitchers, not only professionals and collegiate
-    athletes but even high schoolers. An injury that
-    was once considered rare and potentially  
-    career-ending is now an increasingly
-    common, with pitchers not only being able to 
-    return, but able to return to full strength with 
-    within 1-2 years since the injury.
+    Tommy John surgery has become increasingly common among
+    pitchers, not only professionals and collegiate athletes,
+    but even high schoolers. An injury that was once considered
+    potentially career-ending can now be treated through a
+    surgical procedure that allows many pitchers to return
+    to competition. However, the recovery process can take
+    more than a year, and returning to previous levels of
+    performance is not guaranteed.
   </p>
+
+  <p>
+    Tommy John surgery, formally known as ulnar collateral
+    ligament reconstruction, is an orthopedic procedure
+    in which a damaged ligament on the inside of the elbow
+    is reconstructed using a tendon graft. The ligament,
+    commonly referred to as the UCL, plays an important
+    role in stabilizing the elbow during the throwing motion.
+  </p>
+
+  <p>
+    The procedure is named after former major league pitcher
+    Tommy John, who underwent the operation in 1974.
+    At the time, the surgery was considered experimental.
+    Today, it has become one of the most recognizable
+    medical procedures in professional sports.
+  </p>
+
+  <div class="player-example">
+
+    <h3>The Pitcher Who Started It All</h3>
+
+    <p>
+      After suffering a significant elbow injury in 1974,
+      Tommy John underwent a groundbreaking operation
+      performed by orthopedic surgeon Dr. Frank Jobe.
+      John returned to Major League Baseball in 1976
+      and continued pitching until 1989. His successful
+      recovery changed how baseball approached what had
+      previously been a potentially career-ending injury.
+    </p>
+
+  </div>
+
+  <p>
+    Baseball has also changed considerably since Tommy John
+    underwent his operation. Pitchers are throwing harder,
+    teams have access to more advanced technology, and
+    players are being evaluated using measurements that
+    were not available to previous generations.
+  </p>
+
+  <p>
+    Although these advancements have helped pitchers become
+    more effective, they have also raised concerns about
+    the physical demands placed on their arms. As velocity
+    continues to increase, the growing number of recorded
+    Tommy John surgeries raises an important question:
+    what is the long-term cost of throwing harder?
+  </p>
+
 </section>
 
+
+<!-- THE RISE OF TOMMY JOHN -->
+
 <section id="rise">
+
   <h2>The Rise of Tommy John</h2>
 
   <p>
-    Using data collected by MLBPlayerAnalys,
-    this graph examines the number of recorded
-    Tommy John surgeries each year between
-    2000 and 2025.
+    Using data collected by
+    <a href="https://www.mlbplayeranalysis.com/"
+    target="_blank" rel="noopener noreferrer">MLBPlayerAnalys</a>,
+    this article examines the number of recorded Tommy John
+    surgeries each year between 2000 and 2025. The dataset
+    provides an opportunity to examine how the number of
+    recorded surgeries has changed throughout modern baseball.
   </p>
+
+  <div class="stat-grid">
+
+    <div class="stat-card">
+      <span class="stat-number">29</span>
+      <p>Recorded surgeries in 2000</p>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-number">176</span>
+      <p>Recorded surgeries in 2021</p>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-number">507%</span>
+      <p>Increase between 2000 and 2021</p>
+    </div>
+
+  </div>
 
   <div class="chart-box">
     <canvas id="tjChart"></canvas>
@@ -116,71 +393,831 @@
   </p>
 
   <p>
-    The data shows a substantial increase in
-    recorded Tommy John surgeries over the past
-    25 years. In 2000, there were 29 recorded
-    surgeries, compared with 176 in 2021,
-    the highest year in the dataset.
-    Although the number of surgeries fluctuates
-    from year to year, Tommy John surgery has
-    become increasingly common in
-    professional baseball.
+    The data shows a substantial increase in recorded
+    Tommy John surgeries over the past 25 years.
+    In 2000, there were 29 recorded surgeries,
+    compared with 176 in 2021, the highest year
+    in the selected dataset.
   </p>
+
+  <p>
+    Although the number of surgeries fluctuates from
+    year to year, the number of recorded procedures
+    has generally been higher in recent years than
+    it was during the early 2000s. Between 2000
+    and 2021, the annual number of recorded surgeries
+    increased by approximately 507%.
+  </p>
+
+  <p>
+    One of the most noticeable changes occurred during
+    the early 2010s. In 2011, there were 80 recorded
+    surgeries. By 2015, that number had increased
+    to 171, more than doubling within four years.
+  </p>
+
+  <p>
+    The number of recorded surgeries declined to 90
+    in 2020 before increasing to 176 in 2021.
+    The disruption of professional baseball during
+    the COVID-19 pandemic may have influenced these
+    numbers. However, the dataset alone cannot
+    establish why the number of surgeries changed
+    during this period.
+  </p>
+
+  <h3>Comparing Different Eras of Baseball</h3>
+
+  <p>
+    Individual years can fluctuate significantly,
+    making it difficult to understand the broader
+    trend. Grouping the data into five-year periods
+    provides a clearer picture of how the number
+    of recorded Tommy John surgeries has changed.
+  </p>
+
+  <div class="chart-box">
+    <canvas id="periodChart"></canvas>
+  </div>
+
+  <p class="caption">
+    Figure 2. Average annual recorded Tommy John surgeries
+    across five-year periods from 2000 to 2024.
+    The year 2025 was excluded to maintain equal periods.
+    Source: MLBPlayerAnalys.
+  </p>
+
+  <p>
+    Between 2000 and 2004, an average of 38.4
+    Tommy John surgeries were recorded annually.
+    Between 2015 and 2019, that number increased
+    to 155.6, representing an increase of
+    approximately 305%.
+  </p>
+
+  <div class="highlight">
+    The average annual number of recorded Tommy John
+    surgeries was more than four times higher between
+    2015 and 2019 than between 2000 and 2004.
+  </div>
+
+  <p>
+    Although the average decreased during the following
+    five-year period, it remained substantially higher
+    than it was during the early 2000s. This suggests
+    that the increase in recorded surgeries is not
+    simply the result of one unusually injury-filled
+    baseball season.
+  </p>
+
+  <p>
+    It is important to recognize that the dataset
+    represents recorded surgical procedures rather
+    than the percentage of all baseball players who
+    suffered elbow injuries. Improvements in reporting,
+    medical treatment, and access to surgery may also
+    influence the number of recorded procedures.
+  </p>
+
 </section>
 
+
+<!-- VELOCITY -->
+
+<section id="velocity">
+
+  <h2>Baseball's Growing Obsession With Velocity</h2>
+
+  <p>
+    In today's game, a 95 mph fastball is no longer
+    considered as exceptional as it once was.
+    Pitchers are throwing harder than ever before,
+    and organizations are placing an increasing
+    emphasis on velocity when evaluating talent.
+    For pitchers looking to reach the major leagues,
+    throwing harder can improve their chances of
+    earning a professional opportunity.
+  </p>
+
+  <p>
+    According to an Associated Press article published by
+    <a href="https://www.foxsports.com/articles/mlb/the-fast-get-faster-mlb-pitchers-again-set-fastball-velocity-record-by-averaging-948-mph"
+    target="_blank" rel="noopener noreferrer">FOX Sports</a>,
+    MLB pitchers have continued to set records for average
+    fastball velocity, reaching 94.8 mph. Compared with
+    the average of 91.9 mph in 2008, this represents
+    an increase of nearly three miles per hour across
+    the league.
+  </p>
+
+  <div class="chart-box">
+    <canvas id="velocityChart"></canvas>
+  </div>
+
+  <p class="caption">
+    Figure 3. Average MLB four-seam fastball velocity
+    in selected seasons.
+    Source: Associated Press, FOX Sports and MLB
+    pitch-tracking data.
+  </p>
+
+  <p>
+    Throwing harder gives hitters less time to recognize
+    a pitch and determine whether they should swing.
+    When high velocity is combined with effective pitch
+    movement and location, it can make a pitcher
+    considerably more difficult to hit.
+  </p>
+
+  <p>
+    However, throwing a baseball at high velocities
+    can also place considerable stress on the elbow,
+    particularly the ulnar collateral ligament.
+    The physical demands of pitching become an important
+    consideration when pitchers repeatedly attempt to
+    maximize their performance.
+  </p>
+
+  <h3>When 100 MPH Becomes Less Unusual</h3>
+
+  <p>
+    The increasing prevalence of triple-digit fastballs
+    illustrates how the expectations placed on pitchers
+    have changed. What was once considered an exceptional
+    ability has become increasingly visible throughout
+    professional baseball. Pitchers capable of reaching
+    these velocities can attract significant attention
+    from scouts, organizations, and baseball fans.
+  </p>
+
+  <div class="player-example">
+
+    <h3>Jacob Misiorowski: The Modern Power Pitcher</h3>
+
+    <p>
+      Milwaukee Brewers pitcher Jacob Misiorowski
+      provides an example of the increasing velocity
+      seen throughout modern baseball. His ability
+      to reach triple-digit velocities demonstrates
+      the type of pitching talent that has become
+      particularly valuable in today's game.
+      However, velocity alone cannot determine an
+      individual pitcher's future injury risk.
+    </p>
+
+  </div>
+
+  <h3>The Role of Technology</h3>
+
+  <p>
+    The increasing availability of technology has
+    also changed how pitchers develop. Tools such
+    as radar guns, high-speed cameras, and pitching
+    analytics allow players and coaches to measure
+    improvements in velocity, spin rate, and pitch
+    movement.
+  </p>
+
+  <p>
+    Publicly available databases such as
+    <a href="https://baseballsavant.mlb.com/"
+    target="_blank" rel="noopener noreferrer">Baseball Savant</a>
+    have made these measurements accessible to baseball
+    fans and athletes alike. Pitchers can now evaluate
+    individual pitches in ways that were not possible
+    for previous generations.
+  </p>
+
+  <p>
+    These advancements can help pitchers improve their
+    mechanics and understand their strengths. However,
+    the ability to constantly measure performance may
+    also contribute to a culture in which velocity
+    is prioritized over longevity.
+  </p>
+
+  <p>
+    Although throwing harder is not the only potential
+    cause of elbow injuries, the simultaneous rise
+    in pitching velocity and recorded Tommy John
+    surgeries raises questions about whether the way
+    pitchers are developing is sustainable.
+  </p>
+
+</section>
+
+
+<!-- YOUTH BASEBALL -->
+
+<section id="youth">
+
+  <h2>An Injury That Starts Young</h2>
+
+  <p>
+    While Tommy John surgery is often associated
+    with professional baseball, injuries to the
+    ulnar collateral ligament are not limited
+    to major league pitchers. High school and
+    collegiate athletes can experience similar
+    injuries before their professional careers
+    have even begun.
+  </p>
+
+  <p>
+    As the competition for college scholarships
+    and professional opportunities increases,
+    young pitchers may feel pressure to develop
+    their velocity at an earlier age. Travel
+    baseball, showcases, and year-round training
+    provide athletes with more opportunities
+    to improve, but they can also make it more
+    difficult to balance development with
+    adequate recovery.
+  </p>
+
+  <p>
+    A study featured by the
+    <a href="https://www.andrewsref.org/adolescent-baseball-pitchers-with-ulnar-collateral-ligament-tears-exhibit-a-high-proportion-of-partial-tears-2/"
+    target="_blank" rel="noopener noreferrer">Andrews Research and Education Foundation</a>
+    examined UCL injuries in adolescent baseball
+    pitchers. The research highlights how significant
+    ligament damage can occur before athletes reach
+    the collegiate or professional level.
+  </p>
+
+  <p>
+    Although not every UCL tear requires surgery,
+    these injuries can interrupt an athlete's
+    development during an important stage of
+    their baseball career. The severity and
+    location of an injury can also influence
+    the treatment options available to a pitcher.
+  </p>
+
+  <h3>The Pressure of Getting Recruited</h3>
+
+  <p>
+    For a high school pitcher, missing an entire
+    season can mean missing opportunities to be
+    recruited by college programs. For a college
+    pitcher, an extended recovery period can
+    interfere with opportunities to be evaluated
+    by professional scouts.
+  </p>
+
+  <p>
+    Unlike established major league players,
+    younger athletes may not have a guaranteed
+    position on a team following an injury.
+    Their ability to continue playing baseball
+    at a higher level can depend on their
+    performance during a relatively short
+    period of time.
+  </p>
+
+  <p>
+    Consider a high school junior attempting
+    to earn a college scholarship. Increasing
+    fastball velocity may make that athlete
+    more attractive to college recruiters.
+    However, an elbow injury during the same
+    recruiting period could prevent that
+    athlete from participating in important
+    games and showcases.
+  </p>
+
+  <p>
+    This creates a difficult situation for young
+    athletes. Throwing harder may improve their
+    chances of reaching the next level, but
+    prioritizing short-term improvements without
+    considering recovery and arm health may
+    jeopardize those same opportunities.
+  </p>
+
+  <h3>Year-Round Baseball</h3>
+
+  <p>
+    The structure of youth baseball has also
+    changed. Players may participate in school
+    baseball during the spring, travel baseball
+    during the summer, showcases during the fall,
+    and specialized training during the winter.
+  </p>
+
+  <p>
+    While participating in multiple baseball
+    programs can provide valuable opportunities,
+    it can also make monitoring a pitcher's
+    total workload more difficult. A coach
+    may know how many pitches an athlete
+    throws for one team without knowing
+    how much the athlete has thrown elsewhere.
+  </p>
+
+  <p>
+    The responsibility of protecting young
+    pitchers therefore extends beyond individual
+    coaches. Parents, athletes, trainers, and
+    baseball organizations must communicate
+    to ensure that player development does
+    not come at the expense of long-term health.
+  </p>
+
+</section>
+
+
+<!-- RECOVERY -->
+
+<section id="recovery">
+
+  <h2>The Long-Term Cost of Tommy John Surgery</h2>
+
+  <p>
+    As Tommy John surgery has become more common,
+    it has also become increasingly normalized
+    throughout baseball. Fans often expect
+    pitchers to return after missing a season
+    or two, but a successful surgery does not
+    necessarily guarantee a successful return
+    to professional baseball.
+  </p>
+
+  <p>
+    A study titled
+    <a href="https://pubmed.ncbi.nlm.nih.gov/24352622/"
+    target="_blank" rel="noopener noreferrer">Rate of Return to Pitching and Performance After Tommy John Surgery in Major League Baseball Pitchers</a>
+    examined the ability of major league pitchers
+    to return to competition following UCL
+    reconstruction. The study provides insight
+    into both the recovery process and the
+    performance of pitchers following surgery.
+  </p>
+
+  <p>
+    Although research demonstrates that many
+    pitchers are capable of returning to
+    professional baseball, recovery is not
+    guaranteed. Some pitchers may never return
+    to the major league level, while others
+    may struggle to regain their previous
+    effectiveness.
+  </p>
+
+  <h3>The Consequences of a Second Surgery</h3>
+
+  <p>
+    The consequences become more concerning
+    when pitchers require a second Tommy John
+    surgery. A separate study titled
+    <a href="https://pubmed.ncbi.nlm.nih.gov/26687472/"
+    target="_blank" rel="noopener noreferrer">Outcomes in Revision Tommy John Surgery in Major League Baseball Pitchers</a>
+    examined the outcomes of pitchers who
+    required revision surgery. Returning from
+    multiple elbow surgeries presents additional
+    challenges for professional athletes.
+  </p>
+
+  <p>
+    Returning to a major league mound does
+    not necessarily mean that a pitcher
+    will return to their previous workload,
+    effectiveness, or career trajectory.
+    The number of innings a pitcher can
+    throw and the length of their remaining
+    career are also important measures
+    of a successful recovery.
+  </p>
+
+  <div class="player-example">
+
+    <h3>Justin Verlander: A Successful Return</h3>
+
+    <p>
+      Justin Verlander provides an example of
+      a successful return from Tommy John surgery.
+      After undergoing the procedure in 2020,
+      Verlander returned in 2022 and won the
+      American League Cy Young Award. His
+      performance demonstrated that pitchers
+      can return to an elite level following
+      significant elbow injuries.
+    </p>
+
+    <p>
+      However, Verlander's success should not
+      be viewed as a guarantee that every
+      pitcher will experience a similar
+      recovery.
+    </p>
+
+  </div>
+
+  <div class="player-example">
+
+    <h3>Walker Buehler: Facing Surgery Twice</h3>
+
+    <p>
+      Walker Buehler underwent Tommy John surgery
+      in 2015 and required another reconstruction
+      in 2022. His experience demonstrates that
+      successfully returning from an initial
+      surgery does not eliminate the possibility
+      of future elbow injuries.
+    </p>
+
+    <p>
+      For pitchers who require multiple surgeries,
+      the amount of time spent recovering can
+      represent a significant portion of their
+      professional careers.
+    </p>
+
+  </div>
+
+  <h3>The Financial Cost of Injuries</h3>
+
+  <p>
+    The financial consequences of Tommy John
+    surgery can also extend beyond the individual
+    athlete. Professional baseball organizations
+    invest millions of dollars in developing
+    and signing pitchers. When a pitcher suffers
+    a significant elbow injury, teams must
+    replace their production while continuing
+    to support their recovery.
+  </p>
+
+  <p>
+    An injured starting pitcher may force an
+    organization to promote a younger player
+    before they are fully prepared, acquire
+    another pitcher, or increase the workload
+    placed on other members of the pitching staff.
+  </p>
+
+  <p>
+    For younger pitchers who have not yet
+    established themselves professionally,
+    the consequences may be even more
+    significant. An extended absence can
+    delay their development and potentially
+    reduce their opportunities to reach
+    the major leagues.
+  </p>
+
+  <p>
+    The true cost of Tommy John surgery
+    therefore extends beyond the operation
+    itself. It includes missed seasons,
+    rehabilitation, uncertainty about future
+    performance, and potentially lost
+    career opportunities.
+  </p>
+
+</section>
+
+
+<!-- PREVENTION -->
+
+<section id="prevention">
+
+  <h2>Can Baseball Fix the Problem?</h2>
+
+  <p>
+    As the number of recorded Tommy John
+    surgeries has increased, baseball
+    organizations have been forced to
+    consider how they can protect pitchers
+    without sacrificing performance.
+  </p>
+
+  <p>
+    Eliminating velocity training entirely
+    would be unrealistic given its importance
+    in modern baseball. Instead, organizations
+    must consider how pitchers can improve
+    their performance while managing the
+    physical demands placed on their arms.
+  </p>
+
+  <h3>Managing Pitching Workloads</h3>
+
+  <p>
+    One potential approach involves monitoring
+    how often pitchers throw and how much
+    recovery time they receive between
+    appearances. Pitch counts can help
+    coaches evaluate workload, but they
+    do not necessarily account for every
+    throw an athlete makes.
+  </p>
+
+  <p>
+    Bullpen sessions, warm-up pitches,
+    practice throws, and offseason training
+    all contribute to a pitcher's total
+    workload. Monitoring these activities
+    alongside game appearances may provide
+    a more complete understanding of the
+    demands placed on an athlete's arm.
+  </p>
+
+  <h3>Changing the Culture of Youth Baseball</h3>
+
+  <p>
+    Injury prevention may be particularly
+    important at the youth level, where
+    athletes are still physically developing.
+    Organizations should encourage players
+    to communicate when they experience
+    pain rather than viewing discomfort
+    as something that must always be
+    ignored in order to compete.
+  </p>
+
+  <p>
+    According to the
+    <a href="https://www.ama-assn.org/public-health/prevention-wellness/what-doctors-want-patients-know-about-tommy-john-surgery"
+    target="_blank" rel="noopener noreferrer">American Medical Association</a>,
+    Tommy John surgery involves a lengthy
+    rehabilitation process. Protecting
+    the throwing arm before a significant
+    injury occurs is therefore an important
+    consideration for athletes and coaches.
+  </p>
+
+  <p>
+    Pitchers should not be encouraged to
+    undergo Tommy John surgery simply
+    because they believe it will allow
+    them to throw harder. The purpose
+    of the operation is to restore
+    stability to an injured elbow,
+    rather than enhance the performance
+    of a healthy pitcher.
+  </p>
+
+  <h3>Using Technology to Protect Pitchers</h3>
+
+  <p>
+    The same technological advancements
+    that have helped pitchers increase
+    their velocity may also provide
+    opportunities to improve injury
+    prevention.
+  </p>
+
+  <p>
+    Instead of focusing exclusively on
+    how hard a pitcher throws, coaches
+    and trainers can also evaluate
+    changes in mechanics, workload,
+    fatigue, and recovery.
+  </p>
+
+  <p>
+    Technology cannot predict every injury.
+    However, combining performance data
+    with medical expertise and communication
+    between athletes and coaches may help
+    organizations make more informed
+    decisions about pitcher development.
+  </p>
+
+</section>
+
+
+<!-- DATA LIMITATIONS -->
+
+<section id="limitations">
+
+  <h2>Understanding the Data</h2>
+
+  <p>
+    Although the data presented throughout
+    this article demonstrates an increase
+    in recorded Tommy John surgeries,
+    there are limitations that must be
+    considered when interpreting these
+    findings.
+  </p>
+
+  <p>
+    The MLBPlayerAnalys dataset contains
+    recorded surgical procedures. It
+    does not provide a complete denominator
+    representing every baseball player
+    who was at risk of injury during
+    each season.
+  </p>
+
+  <p>
+    Therefore, the number of recorded
+    surgeries cannot automatically be
+    interpreted as the annual injury
+    rate among major league pitchers.
+    The dataset may include minor league
+    players, other positions, and athletes
+    who underwent multiple procedures.
+  </p>
+
+  <p>
+    Additionally, medical reporting and
+    the availability of surgical treatment
+    have changed throughout the period
+    examined. Earlier surgeries may have
+    been less consistently documented
+    than more recent procedures.
+  </p>
+
+  <p>
+    The velocity data and surgery data
+    also represent different measurements
+    and populations. While both demonstrate
+    upward trends over time, their
+    relationship does not establish
+    that increasing velocity is solely
+    responsible for the rise in surgeries.
+  </p>
+
+  <p>
+    Further research examining individual
+    pitcher velocity, workload, age,
+    mechanics, and injury history would
+    be necessary to better understand
+    the factors contributing to UCL
+    injuries.
+  </p>
+
+  <h3>How Have Surgery Totals Changed?</h3>
+
+  <div class="chart-box">
+    <canvas id="totalChart"></canvas>
+  </div>
+
+  <p class="caption">
+    Figure 4. Total recorded Tommy John surgeries
+    during 2000-2009 and 2010-2019.
+    Source: MLBPlayerAnalys.
+  </p>
+
+  <p>
+    Comparing two complete decades provides another
+    way to understand the increase in recorded
+    surgeries. Between 2000 and 2009, the dataset
+    contains 501 recorded surgeries. Between 2010
+    and 2019, that number increased to 1,322.
+    The second decade recorded more than two and
+    a half times as many procedures as the first.
+  </p>
+
+  <div class="chart-box">
+    <canvas id="recentChart"></canvas>
+  </div>
+
+  <p class="caption">
+    Figure 5. Recorded Tommy John surgeries in selected
+    recent seasons compared with the 2021 peak.
+    Source: MLBPlayerAnalys.
+  </p>
+
+  <p>
+    The decline in recorded surgeries following
+    the 2021 peak is also worth examining.
+    Although the number decreased to 82 in 2025,
+    this does not necessarily establish that
+    baseball has solved its elbow injury problem.
+    The completeness of recent records and changes
+    in the treatment of UCL injuries should also
+    be considered when interpreting this decline.
+  </p>
+
+</section>
+
+
+<!-- CONCLUSION -->
+
 <section id="future">
+
   <h2>What Does This Mean for Baseball?</h2>
 
   <p>
-    While throwing harder can make pitchers more effective,
-    it can also place greater stress on the elbow
-    particularly the ulnar collateral ligament (UCL), which is the site
-    of reconstruction in pitchers who undergo Tommy John surgery. Tommy John 
-    surgery is an orthopedic procedure that completely reconstructs a torn UCL.
-    According to the <a href="https://www.ama-assn.org/public-health/prevention-wellness/what-doctors-want-patients-know-about-tommy-john-surgery" target="_blank" rel="noopener noreferrer"> American Medical Association</a>,
-    the share of active major-league pitchers 
-    who had undergone Tommy John surgery hit 35.3% in 2023. 
-    According to <a href="https://www.baseball-reference.com/leagues/majors/pitch.shtml" target="_blank" rel="noopener noreferrer"> Baseball-Reference</a>
-    a total of 863 different pitchers appeared
-    on the mound across the 30 Major League Baseball
-    teams during the 2023 season. Meaning that along
-    with the 35.3% of pitchers that already had tommy
-    john, an additonal 16% had to get an inital or 
-    additonal surgery as well. For reference,
-    before 2000, all 57 recorded pitchers to get TJ retired
-    without every pitching again. As Tommy John surgeries
-    have become increasingly common, one possible contributing factor
-    is baseball's growing emphasis on pitching velocity.
-    Over the past two decades, the average MLB fastball
-    velocity has steadily increased, as teams increasingly 
-    prioritize pitchers who can throw harder and generate
-    more strikeouts. However, this emphasis on velocity does not start
-    at the major league level.Minor league, college, and even high school
-    pitchers are facing growing pressure to throw harder in hopes of earning promotions,
-    scholarships, or professional opportunities. With advanced
-    technology such as radar guns and pitching analytics
-    becoming more accessible, young athletes are increasingly
-    focused on improving their velocity and stuff, aka velocity, spin, and movement.
-    at earlier ages. This raises concerns about whether pitchers are prioritizing
-    throwing harder over their long-term arm health.
-    Although increasing velocity cannot be blamed entirely
-    for the rise in Tommy John surgeries, the relationship
-    between pitching performance, physical stress,
-    and injury risk raises important questions about
-    the future of baseball. As the sport continues
-    to reward higher velocities, teams, coaches,
-    and players must consider whether the pursuit
-    of throwing harder is worth the potential consequences.
+    While throwing harder can make pitchers
+    more effective, it can also place greater
+    stress on the elbow, particularly the
+    ulnar collateral ligament, which is
+    reconstructed in pitchers who undergo
+    Tommy John surgery.
   </p>
+
+  <p>
+    According to the
+    <a href="https://www.ama-assn.org/public-health/prevention-wellness/what-doctors-want-patients-know-about-tommy-john-surgery"
+    target="_blank" rel="noopener noreferrer">American Medical Association</a>,
+    the share of active major league pitchers
+    who had undergone Tommy John surgery
+    reached 35.3% in 2023.
+  </p>
+
+  <div class="highlight">
+    More than one-third of active major league
+    pitchers had undergone Tommy John surgery
+    as of 2023.
+  </div>
+
+  <p>
+    According to pitching statistics available through
+    <a href="https://www.baseball-reference.com/leagues/majors/pitch.shtml"
+    target="_blank" rel="noopener noreferrer">Baseball-Reference</a>,
+    hundreds of pitchers appear in Major League
+    Baseball each season. The prevalence of
+    previous Tommy John surgery among active
+    pitchers demonstrates how significant
+    the procedure has become throughout
+    professional baseball.
+  </p>
+
+  <p>
+    Over the past two decades, average MLB
+    fastball velocity has increased as teams
+    increasingly prioritize pitchers who
+    can throw harder and generate more
+    strikeouts.
+  </p>
+
+  <p>
+    However, this emphasis on velocity
+    does not start at the major league
+    level. Minor league, college, and
+    even high school pitchers are facing
+    pressure to throw harder in hopes
+    of earning promotions, scholarships,
+    or professional opportunities.
+  </p>
+
+  <p>
+    With advanced technology such as
+    radar guns and pitching analytics
+    becoming more accessible, young
+    athletes are increasingly focused
+    on improving their velocity, spin,
+    and pitch movement at earlier ages.
+  </p>
+
+  <p>
+    Although increasing velocity cannot
+    be blamed entirely for the rise in
+    Tommy John surgeries, the relationship
+    between pitching performance, physical
+    stress, and injury risk raises important
+    questions about the future of baseball.
+  </p>
+
+  <p>
+    The challenge facing baseball is not
+    simply determining how to make pitchers
+    throw harder. It is determining how
+    to develop effective pitchers who
+    can remain healthy throughout their
+    careers.
+  </p>
+
+  <div class="highlight">
+    As baseball continues to reward higher
+    velocities, teams, coaches, and players
+    must consider whether the pursuit of
+    throwing harder is worth the potential
+    consequences.
+  </div>
+
 </section>
 
 </main>
 
+
 <footer>
+
   <p>Baseball Data Journalism Project | 2026</p>
+
+  <p>The Rising Cost of the Fastball</p>
+
 </footer>
 
+
+<!-- CHART JAVASCRIPT -->
+
 <script>
+
+const blue = "#0E3386";
+const red = "#CC3433";
+
+Chart.defaults.font.family = "Georgia";
+Chart.defaults.color = "#333";
+
+
+// FIGURE 1: TOMMY JOHN SURGERIES BY YEAR
+
 const years = [
   "2000", "2001", "2002", "2003", "2004",
   "2005", "2006", "2007", "2008", "2009",
@@ -200,25 +1237,33 @@ const surgeries = [
 ];
 
 new Chart(document.getElementById("tjChart"), {
+
   type: "line",
 
   data: {
+
     labels: years,
+
     datasets: [{
+
       label: "Tommy John Surgeries",
       data: surgeries,
-      borderColor: "#CC3433",
+      borderColor: red,
       backgroundColor: "rgba(204, 52, 51, 0.12)",
       borderWidth: 3,
-      pointRadius: 4,
+      pointRadius: 3,
       pointHoverRadius: 7,
       tension: 0.2,
       fill: true
+
     }]
+
   },
 
   options: {
+
     responsive: true,
+    maintainAspectRatio: false,
 
     interaction: {
       intersect: false,
@@ -226,13 +1271,18 @@ new Chart(document.getElementById("tjChart"), {
     },
 
     plugins: {
+
       title: {
         display: true,
         text: "Tommy John Surgeries by Year (2000-2025)",
+        color: blue,
         font: {
-          size: 18
-        },
-        color: "#0E3386"
+          size: 16
+        }
+      },
+
+      legend: {
+        display: false
       },
 
       tooltip: {
@@ -241,14 +1291,12 @@ new Chart(document.getElementById("tjChart"), {
             return context.parsed.y + " surgeries";
           }
         }
-      },
-
-      legend: {
-        display: false
       }
+
     },
 
     scales: {
+
       x: {
         title: {
           display: true,
@@ -269,10 +1317,354 @@ new Chart(document.getElementById("tjChart"), {
           precision: 0
         }
       }
+
     }
+
   }
+
 });
+
+
+// FIGURE 2: FIVE-YEAR AVERAGES
+
+const periodLabels = [
+  "2000-2004",
+  "2005-2009",
+  "2010-2014",
+  "2015-2019",
+  "2020-2024"
+];
+
+const periodAverages = periodLabels.map((label, index) => {
+
+  const period = surgeries.slice(index * 5, index * 5 + 5);
+
+  const total = period.reduce((sum, value) => sum + value, 0);
+
+  return Number((total / period.length).toFixed(1));
+
+});
+
+new Chart(document.getElementById("periodChart"), {
+
+  type: "bar",
+
+  data: {
+
+    labels: periodLabels,
+
+    datasets: [{
+
+      label: "Average Annual Surgeries",
+
+      data: periodAverages,
+
+      backgroundColor: [
+        blue,
+        blue,
+        blue,
+        red,
+        blue
+      ],
+
+      borderRadius: 5
+
+    }]
+
+  },
+
+  options: {
+
+    responsive: true,
+    maintainAspectRatio: false,
+
+    plugins: {
+
+      title: {
+        display: true,
+        text: "Average Annual Tommy John Surgeries",
+        color: blue,
+        font: {
+          size: 16
+        }
+      },
+
+      legend: {
+        display: false
+      },
+
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            return context.parsed.y + " surgeries per year";
+          }
+        }
+      }
+
+    },
+
+    scales: {
+
+      x: {
+        title: {
+          display: true,
+          text: "Five-Year Period"
+        }
+      },
+
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: "Average Annual Surgeries"
+        }
+      }
+
+    }
+
+  }
+
+});
+
+
+// FIGURE 3: FASTBALL VELOCITY
+
+new Chart(document.getElementById("velocityChart"), {
+
+  type: "bar",
+
+  data: {
+
+    labels: ["2008", "Reported Record"],
+
+    datasets: [{
+
+      label: "Average Fastball Velocity",
+
+      data: [91.9, 94.8],
+
+      backgroundColor: [
+        blue,
+        red
+      ],
+
+      borderRadius: 5
+
+    }]
+
+  },
+
+  options: {
+
+    responsive: true,
+    maintainAspectRatio: false,
+
+    plugins: {
+
+      title: {
+        display: true,
+        text: "MLB Four-Seam Fastball Velocity",
+        color: blue,
+        font: {
+          size: 16
+        }
+      },
+
+      legend: {
+        display: false
+      },
+
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            return context.parsed.y + " mph";
+          }
+        }
+      }
+
+    },
+
+    scales: {
+
+      x: {
+        title: {
+          display: true,
+          text: "Selected Measurements"
+        }
+      },
+
+      y: {
+        beginAtZero: true,
+        max: 100,
+        title: {
+          display: true,
+          text: "Average Velocity (mph)"
+        }
+      }
+
+    }
+
+  }
+
+});
+
+
+// FIGURE 4: SURGERIES BY DECADE
+
+const decadeOne = surgeries.slice(0, 10)
+  .reduce((sum, value) => sum + value, 0);
+
+const decadeTwo = surgeries.slice(10, 20)
+  .reduce((sum, value) => sum + value, 0);
+
+new Chart(document.getElementById("totalChart"), {
+
+  type: "bar",
+
+  data: {
+
+    labels: ["2000-2009", "2010-2019"],
+
+    datasets: [{
+
+      label: "Total Recorded Surgeries",
+
+      data: [decadeOne, decadeTwo],
+
+      backgroundColor: [blue, red],
+
+      borderRadius: 5,
+      barPercentage: 0.6
+
+    }]
+
+  },
+
+  options: {
+
+    responsive: true,
+    maintainAspectRatio: false,
+
+    plugins: {
+
+      title: {
+        display: true,
+        text: "Tommy John Surgeries by Decade",
+        color: blue,
+        font: {
+          size: 16
+        }
+      },
+
+      legend: {
+        display: false
+      },
+
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            return context.parsed.y + " surgeries";
+          }
+        }
+      }
+
+    },
+
+    scales: {
+
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: "Total Recorded Surgeries"
+        }
+      }
+
+    }
+
+  }
+
+});
+
+
+// FIGURE 5: RECENT SURGERY TOTALS
+
+new Chart(document.getElementById("recentChart"), {
+
+  type: "bar",
+
+  data: {
+
+    labels: ["2021", "2022", "2023", "2024", "2025"],
+
+    datasets: [{
+
+      label: "Recorded Surgeries",
+
+      data: surgeries.slice(21),
+
+      backgroundColor: [
+        red,
+        blue,
+        blue,
+        blue,
+        blue
+      ],
+
+      borderRadius: 5
+
+    }]
+
+  },
+
+  options: {
+
+    responsive: true,
+    maintainAspectRatio: false,
+
+    plugins: {
+
+      title: {
+        display: true,
+        text: "Recorded Surgeries Since the 2021 Peak",
+        color: blue,
+        font: {
+          size: 16
+        }
+      },
+
+      legend: {
+        display: false
+      },
+
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            return context.parsed.y + " surgeries";
+          }
+        }
+      }
+
+    },
+
+    scales: {
+
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: "Number of Surgeries"
+        }
+      }
+
+    }
+
+  }
+
+});
+
 </script>
 
 </body>
+
 </html>
